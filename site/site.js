@@ -74,14 +74,7 @@ const chat = document.querySelector('.chat');
 new IntersectionObserver(([hero]) => {
   chat.classList.toggle('wait', hero.isIntersecting);
 }, { rootMargin: '-120px 0px 0px' }).observe(document.querySelector('.hero'));
-// Tapping a destination opens the quote form with that place filled in
-document.querySelectorAll('.places [data-place]').forEach(link => link.addEventListener('click', () => {
-  const { place } = link.dataset;
-  form.elements.destination.value = place;
-  if (!form.elements.service.value) form.elements.service.value = 'Tour package';
-  document.getElementById('ask').textContent = `Planning a trip to ${place}? Add your details and Joy will get back to you.`;
-}));
-// The arrows bounce when the destinations first come into view, then stay still
+// The "Ask Joy" labels bounce when the destinations first come into view, then stay still
 const places = document.querySelector('.places');
 new IntersectionObserver(([p], watch) => {
   if (p.isIntersecting) { places.classList.add('nudge'); watch.disconnect(); }
