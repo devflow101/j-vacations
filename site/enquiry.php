@@ -14,7 +14,8 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') go('index.html');
 // Only accept the form from our own website
 $origin = parse_url($_SERVER['HTTP_ORIGIN'] ?? '', PHP_URL_HOST);
 if ($origin && !in_array($origin, ['jvacations.in', 'www.jvacations.in'], true)) go('not-sent.html');
-if (!empty($_POST['website'])) go('thank-you.html');   // hidden box: only spam robots fill it in
+// Hidden box that only spam robots fill in. The enquiry is still sent, just marked, so a real one is never lost.
+$mark = field('jv_check', 80) !== '' ? '[Possible spam] ' : '';
 
 $name  = field('name', 80);
 $phone = field('phone', 20);
@@ -54,5 +55,5 @@ $body = "New enquiry from jvacations.in\n\n"
 $headers = ['From' => "J Vacations website <$from>", 'Content-Type' => 'text/plain; charset=UTF-8'];
 if (filter_var($email, FILTER_VALIDATE_EMAIL)) $headers['Reply-To'] = $email;
 
-$subject = '=?UTF-8?B?' . base64_encode("Website enquiry: $need, $name") . '?=';
+$subject = '=?UTF-8?B?' . base64_encode("{$mark}Website enquiry: $need, $name") . '?=';
 go(mail($to, $subject, $body, $headers, '-f' . $from) ? 'thank-you.html' : 'not-sent.html');
