@@ -1,0 +1,10 @@
+# Test site for Joy. The real site runs on Hostinger from the site/ folder.
+[build]
+  command = "sh netlify-build.sh"
+  publish = "dist"
+
+# Keep the test address out of Google
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"

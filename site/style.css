@@ -40,7 +40,7 @@ h1{color:#fff;font-size:clamp(2.5rem,6.2vw,4.6rem);font-weight:900;letter-spacin
 .ctl button:hover{background:var(--navy)}.ctl svg{width:20px;height:20px}
 
 .trust{padding:14px 0 0}
-.trust ul{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 40px}
+.trust ul{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:16px 24px}
 .trust li{display:flex;gap:13px;align-items:center}
 .trust svg{width:34px;height:34px;flex:none}
 .trust b{display:block;color:var(--navy);font-size:1.06rem;line-height:1.3}.trust small{font-size:.95rem}
@@ -102,7 +102,7 @@ footer b{color:#fff;font:800 1.2rem Raleway,Arial,sans-serif;margin-right:auto}f
 footer small{flex-basis:100%;font-size:.95rem}
 .bar{display:none}
 
-@media(max-width:1020px){.places{grid-template-columns:repeat(4,1fr);gap:26px 18px}.reviews ul{grid-template-columns:1fr 1fr}.services .wrap,.why .wrap,.enquire .wrap{grid-template-columns:1fr}nav{display:none}.top-call{margin-left:auto}}
+@media(max-width:1020px){.trust ul{grid-template-columns:1fr 1fr;justify-content:stretch}.places{grid-template-columns:repeat(4,1fr);gap:26px 18px}.reviews ul{grid-template-columns:1fr 1fr}.services .wrap,.why .wrap,.enquire .wrap{grid-template-columns:1fr}nav{display:none}.top-call{margin-left:auto}}
 
 /* Phones: most visitors see this version */
 @media(max-width:640px){

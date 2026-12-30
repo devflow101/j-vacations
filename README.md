@@ -24,3 +24,6 @@ Send one test enquiry, and check the phone number, opening hours and Google rati
 Singapore, Thailand, Kenya, Australia and India are from Unsplash (free for business use, no credit required).
 unsplash.com/photos/ then: sJ7pYyJFyuA, jWKk-0ZBUyg, sefmRllMoDk, JmuyB_LibRo, fU_RObkfzSs.
 Bali, Dubai and Santorini came from the previous version of the site; their source is not recorded.
+
+## Test site (Netlify)
+`netlify.toml` and `netlify-build.sh` build the test copy. In Netlify, turn on form detection under Forms, then deploy again.
