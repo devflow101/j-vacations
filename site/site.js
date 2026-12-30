@@ -1,0 +1,41 @@
+// Banner photos
+const slides = [...document.querySelectorAll('.slide')];
+const place = document.getElementById('place');
+const play = document.getElementById('play');
+const icons = { pause: 'M9 5v14M15 5v14', play: 'm8 5 11 7-11 7z' };
+let current = 0, timer = null;
+
+function show(i) {
+  slides[current].classList.remove('on');
+  current = (i + slides.length) % slides.length;
+  slides[current].classList.add('on');
+  place.textContent = slides[current].dataset.place;
+}
+function run(on) {
+  clearInterval(timer);
+  timer = on ? setInterval(() => show(current + 1), 6000) : null;
+  play.setAttribute('aria-label', on ? 'Pause photos' : 'Play photos');
+  play.querySelector('path').setAttribute('d', on ? icons.pause : icons.play);
+}
+document.getElementById('prev').onclick = () => { run(false); show(current - 1); };
+document.getElementById('next').onclick = () => { run(false); show(current + 1); };
+play.onclick = () => run(!timer);
+run(!matchMedia('(prefers-reduced-motion: reduce)').matches);
+
+// Enquiry form: "Send on WhatsApp" turns the answers into a ready-written message
+const form = document.getElementById('form');
+const viaWa = document.getElementById('viaWa');
+viaWa.addEventListener('click', e => {
+  if (!form.reportValidity()) { e.preventDefault(); return; }
+  const f = new FormData(form);
+  const rows = [['Name', 'name'], ['Phone', 'phone'], ['Email', 'email'], ['I need', 'service'],
+    ['Destination', 'destination'], ['When', 'when'], ['Notes', 'message']];
+  const text = 'Hello Joy, I have an enquiry from your website.\n' +
+    rows.filter(([, k]) => f.get(k).trim()).map(([l, k]) => `${l}: ${f.get(k).trim()}`).join('\n');
+  viaWa.href = 'https://wa.me/917707812574?text=' + encodeURIComponent(text);
+});
+
+// Close the WhatsApp menu when clicking elsewhere or pressing Escape
+const chat = document.querySelector('.chat');
+document.addEventListener('click', e => { if (!chat.contains(e.target)) chat.open = false; });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') chat.open = false; });

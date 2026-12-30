@@ -1,141 +1,21 @@
-# J Vacations - Travel Agency Website
+# J Vacations website
 
-A modern, SEO-optimized travel agency website built with Next.js and TailwindCSS.
+Plain web files, no build step and nothing to keep updated. Everything that goes online is in `site/`.
 
-## 🌟 Features
+## Put it online (Hostinger)
+1. Back up the current contents of `public_html`.
+2. Create the mailbox `enquiries@jvacations.in` in Hostinger (the enquiry form sends from it).
+3. Upload everything inside `site/` to `public_html`, replacing the old site.
+4. Send one test enquiry with each button. Check the Gmail inbox and spam folder.
 
-- Responsive design that works on all devices
-- SEO optimized with meta tags and structured data
-- Modern UI with smooth animations
-- Easy-to-update content structure
-- Accessibility compliant
-- Performance optimized
+## Before going live
+- Add Joy's Punjab travel agent licence number: search `LICENCE` in `site/index.html`.
 
-## 🛠 Tech Stack
+## Every three months
+Send one test enquiry, and check the phone number, opening hours and Google rating are still right.
 
-- **Framework:** Next.js 14
-- **Styling:** TailwindCSS
-- **Language:** TypeScript
-- **SEO:** Built-in meta tags and JSON-LD
-- **Images:** Next.js Image Optimization
-
-## 📁 Project Structure
-
-```
-j-vacations/
-├── src/
-│   ├── app/              # Next.js app router files
-│   │   ├── layout.tsx    # Root layout with metadata
-│   │   └── page.tsx      # Homepage component
-│   ├── components/       # Reusable components
-│   │   ├── DestinationCard.tsx
-│   │   ├── ServiceCard.tsx
-│   │   ├── ImageWithFallback.tsx
-│   │   └── JsonLd.tsx    # SEO structured data
-│   └── types/           # TypeScript type definitions
-├── public/
-│   └── images/          # Static images
-└── package.json         # Project dependencies
-```
-
-## 🚀 Getting Started
-
-1. **Clone the repository**
-```bash
-git clone [repository-url]
-cd j-vacations
-```
-
-2. **Install dependencies**
-```bash
-npm install
-```
-
-3. **Run development server**
-```bash
-npm run dev
-```
-
-4. **Build for production**
-```bash
-npm run build
-```
-
-## 📝 Making Changes
-
-### Adding New Destinations
-
-Add new destinations in `src/app/page.tsx`:
-
-```typescript
-const destinations = [
-  {
-    title: "New Destination",
-    image: "/images/destinations/new-destination.jpg",
-    description: "Description of the new destination",
-    duration: "X Nights / Y Days",
-    price: "Contact for Price"
-  },
-  // ... existing destinations
-]
-```
-
-### Updating Services
-
-Modify services in `src/app/page.tsx`:
-
-```typescript
-const services = [
-  {
-    title: "New Service",
-    description: "Description of the new service",
-    icon: "🎯"
-  },
-  // ... existing services
-]
-```
-
-## 🎨 Customizing Colors
-
-The website uses the following brand colors:
-- Primary Blue: #2196F3 (Wave)
-- Navy: #1a365d (Text)
-- Gold: #FFD700 (Sun)
-
-To modify colors, update the color classes in the components or add new colors in `tailwind.config.js`.
-
-## 📱 Responsive Design
-
-The website is responsive with the following breakpoints:
-- Mobile: < 768px
-- Tablet: 768px - 1024px
-- Desktop: > 1024px
-
-## 🔍 SEO Configuration
-
-SEO settings can be modified in:
-- `src/app/layout.tsx` - Meta tags and general SEO
-- `src/components/JsonLd.tsx` - Structured data
-
-## 📈 Performance Optimization
-
-- Images are optimized using Next.js Image component
-- Fonts are preloaded
-- Components use proper lazy loading
-- CSS is purged in production
-
-## 🤝 Contributing
-
-1. Create a feature branch
-2. Make your changes
-3. Submit a pull request
-
-## 📄 License
-
-[Your License Here]
-
-## 📞 Contact
-
-For any queries, contact:
-- Phone: +91 77078 12574
-- Instagram: @j_vacations2023
+## What is where
+- `index.html` all wording, links and destination artwork
+- `style.css` colours and layout
+- `site.js` banner photos and WhatsApp form
+- `enquiry.php` emails the form to Joy
