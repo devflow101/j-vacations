@@ -51,13 +51,13 @@ h1{color:#fff;font-size:clamp(2.5rem,6.2vw,4.6rem);font-weight:900;letter-spacin
 section{padding:clamp(60px,8vw,100px) 0 0}
 .places{display:grid;grid-template-columns:repeat(8,1fr);gap:16px;margin-top:34px}
 .places a{display:block;color:var(--navy);text-decoration:none;text-align:center}
-.tap{font-weight:800;color:var(--navy)}
+.tap{display:flex;align-items:center;gap:10px;font-weight:800;color:var(--navy);line-height:1.35}.tap svg{flex:none;width:28px;height:28px;color:#1a9e4b}
 .arch{position:relative;display:block;aspect-ratio:2/3;border-radius:999px 999px 14px 14px;overflow:hidden;transition:transform .2s}
 .arch img{width:100%;height:100%;object-fit:cover}
 .places a:hover .arch{transform:translateY(-6px)}
-.arch::after{content:"Ask Joy";position:absolute;left:50%;bottom:10px;transform:translateX(-50%);padding:7px 30px 7px 13px;border-radius:99px;font:800 .88rem/1.3 Mulish,Arial,sans-serif;color:var(--navy);white-space:nowrap;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324405f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") right 10px center/16px no-repeat;box-shadow:0 2px 8px #0c203666}
+.arch::after{content:"";position:absolute;left:50%;bottom:10px;width:40px;height:40px;margin-left:-20px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2324405f' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 2px 8px #0c203666}
 .nudge .arch::after{animation:nudge .55s calc(var(--i,0)*.12s) 2}.nudge li:nth-child(2){--i:1}.nudge li:nth-child(3){--i:2}.nudge li:nth-child(4){--i:3}.nudge li:nth-child(5){--i:4}.nudge li:nth-child(6){--i:5}.nudge li:nth-child(7){--i:6}.nudge li:nth-child(8){--i:7}
-@keyframes nudge{50%{transform:translateX(-50%) scale(1.16)}}
+@keyframes nudge{50%{transform:scale(1.28)}}
 .places b{display:block;margin-top:11px;font:800 1.06rem/1.25 Raleway,Arial,sans-serif}
 .after{margin-top:26px}
 

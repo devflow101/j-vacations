@@ -74,7 +74,7 @@ const chat = document.querySelector('.chat');
 new IntersectionObserver(([hero]) => {
   chat.classList.toggle('wait', hero.isIntersecting);
 }, { rootMargin: '-120px 0px 0px' }).observe(document.querySelector('.hero'));
-// The "Ask Joy" labels bounce when the destinations first come into view, then stay still
+// The arrows bounce when the destinations first come into view, then stay still
 const places = document.querySelector('.places');
 new IntersectionObserver(([p], watch) => {
   if (p.isIntersecting) { places.classList.add('nudge'); watch.disconnect(); }
