@@ -152,3 +152,4 @@ footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;pa
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 
 @media(max-width:350px){footer .wrap{grid-template-columns:1fr}}
+@media(min-width:1021px) and (max-width:1240px){footer .wrap{grid-template-columns:1fr auto auto auto;gap:40px 36px}}
