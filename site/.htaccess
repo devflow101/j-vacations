@@ -2,6 +2,10 @@
 Options -Indexes
 ErrorDocument 404 /404.html
 
+# Browsers holding a saved copy of the old website ask for its scripts: refresh them into the new site
+RewriteEngine On
+RewriteRule ^_next/.*\.js$ /refresh.js [L]
+
 <IfModule mod_headers.c>
   Header always set Strict-Transport-Security "max-age=15552000"
   Header always set X-Content-Type-Options "nosniff"
