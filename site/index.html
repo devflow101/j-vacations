@@ -5,7 +5,7 @@
 <title>J Vacations | Travel agency in Jalandhar, Punjab</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="icon" href="images/icon.png">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 <meta name="theme-color" content="#24405f">
 <meta name="description" content="J Vacations is a travel agency in Jalandhar, Punjab. Flights, hotels, visas, cruises, travel insurance and holidays to Dubai, Singapore, Bali, Thailand, Kenya, Europe and Australia.">
 <link rel="canonical" href="https://www.jvacations.in/">
@@ -56,16 +56,16 @@
 
 <section id="destinations"><div class="wrap">
   <h2>Where would you like to go?</h2>
-  <p class="lead tap">Tap a picture to ask Joy about it on WhatsApp.</p>
+  <p class="lead tap">Tap a picture to get a free quote.</p>
   <ul class="places">
-    <li><a href="https://wa.me/917707812574?text=Hello%20Joy%2C%20I%27d%20like%20to%20plan%20a%20holiday%20in%20Dubai.%20Can%20you%20help%3F" target="_blank" rel="noopener"><span class="arch"><img src="images/place-dubai.webp" width="420" height="630" alt="" loading="lazy"></span><b>Dubai</b></a></li>
-    <li><a href="https://wa.me/917707812574?text=Hello%20Joy%2C%20I%27d%20like%20to%20plan%20a%20holiday%20in%20Singapore.%20Can%20you%20help%3F" target="_blank" rel="noopener"><span class="arch"><img src="images/place-singapore.webp" width="420" height="630" alt="" loading="lazy"></span><b>Singapore</b></a></li>
-    <li><a href="https://wa.me/917707812574?text=Hello%20Joy%2C%20I%27d%20like%20to%20plan%20a%20holiday%20in%20Bali.%20Can%20you%20help%3F" target="_blank" rel="noopener"><span class="arch"><img src="images/place-bali.webp" width="420" height="630" alt="" loading="lazy"></span><b>Bali</b></a></li>
-    <li><a href="https://wa.me/917707812574?text=Hello%20Joy%2C%20I%27d%20like%20to%20plan%20a%20holiday%20in%20Thailand.%20Can%20you%20help%3F" target="_blank" rel="noopener"><span class="arch"><img src="images/place-thailand.webp" width="420" height="630" alt="" loading="lazy"></span><b>Thailand</b></a></li>
-    <li><a href="https://wa.me/917707812574?text=Hello%20Joy%2C%20I%27d%20like%20to%20plan%20a%20holiday%20in%20Kenya.%20Can%20you%20help%3F" target="_blank" rel="noopener"><span class="arch"><img src="images/place-kenya.webp" width="420" height="630" alt="" loading="lazy"></span><b>Kenya</b></a></li>
-    <li><a href="https://wa.me/917707812574?text=Hello%20Joy%2C%20I%27d%20like%20to%20plan%20a%20holiday%20in%20Europe.%20Can%20you%20help%3F" target="_blank" rel="noopener"><span class="arch"><img src="images/place-europe.webp" width="420" height="630" alt="" loading="lazy"></span><b>Europe</b></a></li>
-    <li><a href="https://wa.me/917707812574?text=Hello%20Joy%2C%20I%27d%20like%20to%20plan%20a%20holiday%20in%20Australia.%20Can%20you%20help%3F" target="_blank" rel="noopener"><span class="arch"><img src="images/place-australia.webp" width="420" height="630" alt="" loading="lazy"></span><b>Australia</b></a></li>
-    <li><a href="https://wa.me/917707812574?text=Hello%20Joy%2C%20I%27d%20like%20to%20plan%20a%20holiday%20in%20India.%20Can%20you%20help%3F" target="_blank" rel="noopener"><span class="arch"><img src="images/place-india.webp" width="420" height="630" alt="" loading="lazy"></span><b>India holidays</b></a></li>
+    <li><a href="#enquire" data-place="Dubai"><span class="arch"><img src="images/place-dubai.webp" width="420" height="630" alt="" loading="lazy"></span><b>Dubai</b></a></li>
+    <li><a href="#enquire" data-place="Singapore"><span class="arch"><img src="images/place-singapore.webp" width="420" height="630" alt="" loading="lazy"></span><b>Singapore</b></a></li>
+    <li><a href="#enquire" data-place="Bali"><span class="arch"><img src="images/place-bali.webp" width="420" height="630" alt="" loading="lazy"></span><b>Bali</b></a></li>
+    <li><a href="#enquire" data-place="Thailand"><span class="arch"><img src="images/place-thailand.webp" width="420" height="630" alt="" loading="lazy"></span><b>Thailand</b></a></li>
+    <li><a href="#enquire" data-place="Kenya"><span class="arch"><img src="images/place-kenya.webp" width="420" height="630" alt="" loading="lazy"></span><b>Kenya</b></a></li>
+    <li><a href="#enquire" data-place="Europe"><span class="arch"><img src="images/place-europe.webp" width="420" height="630" alt="" loading="lazy"></span><b>Europe</b></a></li>
+    <li><a href="#enquire" data-place="Australia"><span class="arch"><img src="images/place-australia.webp" width="420" height="630" alt="" loading="lazy"></span><b>Australia</b></a></li>
+    <li><a href="#enquire" data-place="India"><span class="arch"><img src="images/place-india.webp" width="420" height="630" alt="" loading="lazy"></span><b>India holidays</b></a></li>
   </ul>
   <p class="after">Somewhere else in mind? <a href="#enquire">Tell us about your trip</a>.</p>
 </div></section>
@@ -118,7 +118,7 @@
 <section class="enquire" id="enquire"><div class="wrap">
   <div>
     <h2>Get a free quote</h2>
-    <p class="lead">Tell us what you need and Joy will get back to you.</p>
+    <p class="lead" id="ask">Tell us what you need and Joy will get back to you.</p>
     <form id="form" action="enquiry.php" method="post">
       <label>Name<input id="f-name" name="name" autocomplete="name" autocapitalize="words" maxlength="80" required></label>
       <label>Phone<input id="f-phone" name="phone" type="tel" autocomplete="tel" maxlength="20" pattern="[0-9+() \-]{7,20}" title="Phone number, digits only" required></label>
@@ -191,6 +191,6 @@
   <a href="https://wa.me/917707812574?text=Hello%20Joy%2C%20I%20need%20a%20flight%20or%20hotel.%20From%3A%20...%20To%3A%20...%20Dates%3A%20..." target="_blank" rel="noopener">Flights or hotels</a>
   <a href="https://wa.me/917707812574?text=Hello%20Joy%2C%20I%20have%20a%20question%20about%3A%20visa%20/%20insurance%20/%20other" target="_blank" rel="noopener">Visa, insurance or other</a>
 </div></details>
-<script src="site.js?v=3"></script>
+<script src="site.js?v=4"></script>
 </body>
 </html>
