@@ -1,6 +1,7 @@
 // Banner photos
 const slides = [...document.querySelectorAll('.slide')];
 const place = document.getElementById('place');
+const tag = document.querySelector('.tag');
 const play = document.getElementById('play');
 const icons = { pause: 'M9 5v14M15 5v14', play: 'm8 5 11 7-11 7z' };
 let current = 0, timer = null;
@@ -14,12 +15,24 @@ function load(i) {
     phone.srcset = phone.dataset.srcset;
     img.src = img.dataset.src; delete img.dataset.src; }
 }
-function show(i) {
-  load(i);
+let wanted = 0;
+async function show(i) {
+  wanted = (i + slides.length) % slides.length;
+  const target = wanted;
+  load(target);
+  // Wait for the photo, so the name never changes before the picture does
+  await slides[target].querySelector('img').decode().catch(() => {});
+  if (target !== wanted || target === current) return;
   slides[current].classList.remove('on');
-  current = (i + slides.length) % slides.length;
+  current = target;
   slides[current].classList.add('on');
   place.textContent = slides[current].dataset.place;
+  const where = place.textContent;
+  tag.href = 'https://wa.me/917707812574?text=' + encodeURIComponent(`Hello Joy, I'd like to plan a holiday in ${where}. Can you help?`);
+  tag.setAttribute('aria-label', `Ask Joy about ${where} on WhatsApp`);
+  tag.classList.remove('pop');
+  void tag.offsetWidth;
+  tag.classList.add('pop');
   load(current + 1);
 }
 function run(on) {
@@ -28,8 +41,8 @@ function run(on) {
   play.setAttribute('aria-label', on ? 'Pause photos' : 'Play photos');
   play.querySelector('path').setAttribute('d', on ? icons.pause : icons.play);
 }
-document.getElementById('prev').onclick = () => { run(false); show(current - 1); };
-document.getElementById('next').onclick = () => { run(false); show(current + 1); };
+document.getElementById('prev').onclick = () => { run(false); show(wanted - 1); };
+document.getElementById('next').onclick = () => { run(false); show(wanted + 1); };
 play.onclick = () => run(!timer);
 addEventListener('load', () => load(1));
 run(!matchMedia('(prefers-reduced-motion: reduce)').matches);

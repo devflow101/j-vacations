@@ -35,7 +35,10 @@ h1{color:#fff;font-size:clamp(2.5rem,6.2vw,4.6rem);font-weight:900;letter-spacin
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,9vw,118px)}
 .ctl{position:absolute;right:max(20px,calc(50% - 600px));bottom:clamp(76px,10vw,128px);display:flex;align-items:center;gap:6px}
-.ctl span{font:800 1.05rem Raleway,Arial,sans-serif;margin-right:8px;text-shadow:0 1px 6px #0008}
+.tag{order:-1;display:flex;align-items:center;gap:9px;margin-right:10px;padding:9px 20px 9px 13px;border-radius:99px;background:var(--sun);color:var(--night);box-shadow:0 6px 20px #0c203666;transform-origin:right center}
+.tag{text-decoration:none}.tag:hover{background:#ffd93d}.tag b{font:900 1.75rem/1.1 Raleway,Arial,sans-serif;letter-spacing:-.015em;white-space:nowrap}.tag svg{width:28px;height:28px;flex:none}
+.tag.pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.8)}}
 .ctl button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(12,32,54,.62);color:#fff;cursor:pointer;display:grid;place-items:center}
 .ctl button:hover{background:var(--navy)}.ctl svg{width:20px;height:20px}
 
@@ -117,6 +120,7 @@ footer small{flex-basis:100%;font-size:.95rem}
   .hero p{font-size:1.06rem;margin:12px 0 20px}
   .hero .cta{display:grid}.hero .wa{display:none}
   .ctl{top:12px;bottom:auto;left:auto;right:12px}.ctl button{background:rgba(12,32,54,.5)}#prev,#next{display:none}
+  .tag{margin-right:4px;min-height:44px;padding:7px 16px 7px 10px}.tag b{font-size:1.4rem}.tag svg{width:23px;height:23px}
   .trust ul{grid-template-columns:1fr;gap:15px}
   .places,.reviews ul{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
   .places::-webkit-scrollbar,.reviews ul::-webkit-scrollbar{display:none}
@@ -136,4 +140,4 @@ footer small{flex-basis:100%;font-size:.95rem}
   .chat summary{min-height:48px;padding:9px 20px;box-shadow:none}
   .chat div{right:auto;left:50%;transform:translateX(-50%);bottom:66px}
 }
-@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;scroll-behavior:auto!important}}
+@media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
