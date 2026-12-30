@@ -45,11 +45,25 @@ run(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 // Enquiry form: "Send on WhatsApp" turns the answers into a ready-written message
 const form = document.getElementById('form');
 const viaWa = document.getElementById('viaWa');
+const total = document.getElementById('total');
+const hint = total.textContent;
+function travellers() {
+  const [adults, children, infants] = ['adults', 'children', 'infants'].map(k => Number(form.elements[k].value) || 0);
+  const sum = adults + children + infants;
+  if (!sum) return null;
+  const say = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+  return { sum, text: `${sum} in total: ${say(adults, 'adult', 'adults')} (12+), ${say(children, 'child', 'children')} (2 to 11), ${say(infants, 'infant', 'infants')} (under 2)` };
+}
+document.getElementById('who').addEventListener('input', () => {
+  const t = travellers();
+  total.textContent = t ? `Total travellers: ${t.sum}` : hint;
+});
 viaWa.addEventListener('click', e => {
   if (!form.reportValidity()) { e.preventDefault(); return; }
   const f = new FormData(form);
   const rows = [['Name', 'name'], ['Phone', 'phone'], ['Email', 'email'], ['I need', 'service'],
-    ['Destination', 'destination'], ['When', 'when'], ['Notes', 'message']];
+    ['Destination', 'destination'], ['When', 'when'], ['Travellers', 'travellers'], ['Notes', 'message']];
+  f.set('travellers', travellers().text);
   const text = 'Hello Joy, I have an enquiry from your website.\n' +
     rows.filter(([, k]) => f.get(k).trim()).map(([l, k]) => `${l}: ${f.get(k).trim()}`).join('\n');
   viaWa.href = 'https://wa.me/917707812574?text=' + encodeURIComponent(text);
