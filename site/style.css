@@ -93,7 +93,7 @@ footer .wrap{display:grid;grid-template-columns:1.25fr 1.1fr .8fr 1.15fr;gap:40p
 footer h2{color:#fff;font-size:1.1rem;margin:0 0 12px}footer a:not(.btn){color:#c9dbec;text-decoration:none}footer a:not(.btn):hover{color:#fff;text-decoration:underline}
 footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;padding:5px 0}footer p{margin:0;max-width:30ch}
 .brand>a{display:inline-block;background:#fff;border-radius:99px 99px 12px 12px;padding:26px 18px 12px;margin-bottom:16px}.brand img{display:block;width:104px;height:auto}
-.offers .btn{margin-top:16px;background:var(--sun);color:var(--night);white-space:nowrap;padding-inline:20px}
+.offers .btn{margin-top:16px;background:linear-gradient(80deg,#cf3f1a,#d42a5a 30%,#b52b88 62%,#6f35b8);color:#fff;white-space:nowrap;padding-inline:20px}
 .legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 28px;border-top:1px solid #ffffff2e;padding:20px 210px 0 0;font-size:.95rem}
 
 .chat{position:fixed;right:18px;bottom:18px;z-index:9}
