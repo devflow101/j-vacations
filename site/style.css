@@ -88,9 +88,13 @@ fieldset label i{display:block;font-size:.9em}fieldset p{grid-column:1/-1;margin
 .find dl{margin:24px 0;display:grid;gap:16px}.find dt{font-weight:800;color:var(--navy)}.find dd{margin:0}
 .map{width:100%;height:270px;border:0;border-radius:14px;background:var(--mist)}
 
-footer{margin-top:clamp(70px,9vw,120px);background:var(--night);color:#c9dbec;padding:38px 0 104px}
-footer .wrap{display:flex;flex-wrap:wrap;gap:12px 34px;align-items:center}
-footer b{color:#fff;font:800 1.2rem Raleway,Arial,sans-serif;margin-right:auto}footer a{color:#fff}
+footer{margin-top:clamp(70px,9vw,120px);background:var(--night);color:#c9dbec;padding:60px 0 34px}
+footer .wrap{display:grid;grid-template-columns:1.25fr 1.1fr .8fr 1.15fr;gap:40px 48px}
+footer h2{color:#fff;font-size:1.1rem;margin:0 0 12px}footer a:not(.btn){color:#c9dbec;text-decoration:none}footer a:not(.btn):hover{color:#fff;text-decoration:underline}
+footer ul{list-style:none;margin:0;padding:0}footer li a{display:inline-block;padding:5px 0}footer p{margin:0;max-width:30ch}
+.brand>a{display:inline-block;background:#fff;border-radius:99px 99px 12px 12px;padding:26px 18px 12px;margin-bottom:16px}.brand img{display:block;width:104px;height:auto}
+.offers .btn{margin-top:16px;background:var(--sun);color:var(--night);white-space:nowrap;padding-inline:20px}
+.legal{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:6px 28px;border-top:1px solid #ffffff2e;padding:20px 210px 0 0;font-size:.95rem}
 
 .chat{position:fixed;right:18px;bottom:18px;z-index:9}
 .chat summary{list-style:none;min-height:56px;box-shadow:0 5px 18px #0c203655}.chat summary::-webkit-details-marker{display:none}
@@ -104,10 +108,10 @@ footer b{color:#fff;font:800 1.2rem Raleway,Arial,sans-serif;margin-right:auto}f
 .joy .wrap{display:grid;grid-template-columns:4fr 7fr;gap:30px 70px;align-items:center}
 .joy img{width:100%;max-width:400px;height:auto;border-radius:999px 999px 18px 18px}
 .joy dl{margin:24px 0 0;display:grid;gap:16px}.joy dt{font:800 1.16rem/1.3 Raleway,Arial,sans-serif;color:var(--navy)}.joy dd{margin:3px 0 0}
-footer small{flex-basis:100%;font-size:.95rem}
+
 .bar{display:none}
 
-@media(max-width:1020px){.trust ul{grid-template-columns:1fr 1fr;justify-content:stretch}.places{grid-template-columns:repeat(4,1fr);gap:26px 18px}.reviews ul{grid-template-columns:1fr 1fr}.services .wrap,.why .wrap,.enquire .wrap{grid-template-columns:1fr}nav{display:none}.top-call{margin-left:auto}}
+@media(max-width:1020px){.trust ul{grid-template-columns:1fr 1fr;justify-content:stretch}.places{grid-template-columns:repeat(4,1fr);gap:26px 18px}.reviews ul{grid-template-columns:1fr 1fr}.services .wrap,.why .wrap,.enquire .wrap{grid-template-columns:1fr}nav{display:none}.top-call{margin-left:auto}footer .wrap{grid-template-columns:1fr 1fr}}
 
 /* Larger screens: the floating WhatsApp button waits until the banner has scrolled away */
 @media(min-width:641px){.chat.wait{visibility:hidden}}
@@ -138,7 +142,7 @@ footer small{flex-basis:100%;font-size:.95rem}
   .reviews{margin-top:52px;padding:46px 0}
   form{grid-template-columns:1fr;gap:15px}form .btn{width:100%}
   input,select,textarea{min-height:52px}
-  footer{padding-bottom:104px}footer b{flex-basis:100%}
+  footer{padding:44px 0 96px}footer .wrap{grid-template-columns:auto 1fr;gap:32px 22px}.brand,.offers{grid-column:1/-1}.offers{order:1}.legal{order:2;padding-right:0;display:grid}.offers .btn{width:100%}footer li a{padding:8px 0;font-size:.92rem}
   .bar{position:fixed;inset:auto 0 0;z-index:8;display:grid;grid-template-columns:1fr 1.45fr 1fr;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;box-shadow:0 -3px 16px #0c203630}
   .bar a{display:grid;place-content:center;justify-items:center;gap:2px;color:var(--navy);font-size:.88rem;font-weight:800;text-decoration:none}.bar a:last-child{grid-column:3}.bar svg{width:23px;height:23px}
   .chat{right:auto;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom))}
@@ -146,3 +150,5 @@ footer small{flex-basis:100%;font-size:.95rem}
   .chat div{right:auto;left:50%;transform:translateX(-50%);bottom:66px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+
+@media(max-width:350px){footer .wrap{grid-template-columns:1fr}}
