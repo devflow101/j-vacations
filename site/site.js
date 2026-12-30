@@ -7,8 +7,12 @@ let current = 0, timer = null;
 
 // Each photo loads just before it is needed, so the page opens quickly
 function load(i) {
-  const img = slides[(i + slides.length) % slides.length].querySelector('img');
-  if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+  const slide = slides[(i + slides.length) % slides.length];
+  const img = slide.querySelector('img');
+  if (img.dataset.src) {
+    const phone = slide.querySelector('source');
+    phone.srcset = phone.dataset.srcset;
+    img.src = img.dataset.src; delete img.dataset.src; }
 }
 function show(i) {
   load(i);

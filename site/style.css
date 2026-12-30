@@ -96,6 +96,44 @@ footer b{color:#fff;font:800 1.2rem Raleway,Arial,sans-serif;margin-right:auto}f
 .plain{min-height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;gap:18px;padding:30px}
 .plain h1{color:var(--navy);max-width:16ch;font-size:clamp(2rem,5vw,3rem)}.plain p{max-width:46ch}
 
-@media(max-width:1020px){.places{grid-template-columns:repeat(4,1fr);gap:26px 18px}.reviews ul{grid-template-columns:1fr 1fr}.services .wrap,.why .wrap,.enquire .wrap{grid-template-columns:1fr}nav{display:none}header .btn{margin-left:auto}}
-@media(max-width:640px){.trust ul,.services ul,.reviews ul,form{grid-template-columns:1fr}.places{grid-template-columns:1fr 1fr}.why li{grid-template-columns:1fr}.hero .wrap{padding-bottom:172px}.hero .btn{width:100%}.ctl{bottom:74px;right:auto;left:20px}.hero::before{background:linear-gradient(0deg,rgba(12,32,54,.88),rgba(12,32,54,.4))}form .btn{width:100%}}
+.joy .wrap{display:grid;grid-template-columns:4fr 7fr;gap:30px 70px;align-items:center}
+.joy img{width:100%;max-width:400px;height:auto;border-radius:999px 999px 18px 18px}
+.joy dl{margin:24px 0 0;display:grid;gap:16px}.joy dt{font:800 1.16rem/1.3 Raleway,Arial,sans-serif;color:var(--navy)}.joy dd{margin:3px 0 0}
+footer small{flex-basis:100%;font-size:.95rem}
+.bar{display:none}
+
+@media(max-width:1020px){.places{grid-template-columns:repeat(4,1fr);gap:26px 18px}.reviews ul{grid-template-columns:1fr 1fr}.services .wrap,.why .wrap,.enquire .wrap{grid-template-columns:1fr}nav{display:none}.top-call{margin-left:auto}}
+
+/* Phones: most visitors see this version */
+@media(max-width:640px){
+  html{scroll-padding-top:70px}
+  section{padding-top:52px}
+  header .wrap{min-height:60px}header img{width:68px}
+  .top-call{padding:8px 15px;font-size:.95rem}
+  .hero{min-height:min(560px,calc(100svh - 138px))}
+  .hero::before{background:linear-gradient(0deg,rgba(12,32,54,.93) 12%,rgba(12,32,54,.62) 48%,rgba(12,32,54,.04) 82%)}
+  .hero .wrap{padding:150px 0 74px}
+  h1{font-size:clamp(2.35rem,11.4vw,2.9rem);max-width:none}
+  .hero p{font-size:1.06rem;margin:12px 0 20px}
+  .hero .cta{display:grid}.hero .wa{display:none}
+  .ctl{top:12px;bottom:auto;left:auto;right:12px}.ctl button{background:rgba(12,32,54,.5)}#prev,#next{display:none}
+  .trust ul{grid-template-columns:1fr;gap:15px}
+  .places,.reviews ul{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
+  .places::-webkit-scrollbar,.reviews ul::-webkit-scrollbar{display:none}
+  .places{margin-top:22px}.places li{flex:0 0 39%;scroll-snap-align:start}
+  .reviews ul{margin-block:24px}.reviews li{flex:0 0 80%;scroll-snap-align:start;background:#fff;border-radius:14px;padding:20px}
+  .joy .wrap{grid-template-columns:1fr;gap:24px}.joy img{max-width:270px;margin-inline:auto}
+  .services{margin-top:56px;padding:46px 0}.services ul{gap:24px 18px}.services li{grid-template-columns:1fr;gap:8px;align-content:start}
+  .services svg{width:32px;height:32px}.services p{font-size:.97rem;line-height:1.45}
+  .why li{grid-template-columns:1fr;padding:16px 0}
+  .reviews{margin-top:52px;padding:46px 0}
+  form{grid-template-columns:1fr;gap:15px}form .btn{width:100%}
+  input,select,textarea{min-height:52px}
+  footer{padding-bottom:104px}footer b{flex-basis:100%}
+  .bar{position:fixed;inset:auto 0 0;z-index:8;display:grid;grid-template-columns:1fr 1.45fr 1fr;height:calc(64px + env(safe-area-inset-bottom));padding-bottom:env(safe-area-inset-bottom);background:#fff;box-shadow:0 -3px 16px #0c203630}
+  .bar a{display:grid;place-content:center;justify-items:center;gap:2px;color:var(--navy);font-size:.88rem;font-weight:800;text-decoration:none}.bar a:last-child{grid-column:3}.bar svg{width:23px;height:23px}
+  .chat{right:auto;left:50%;transform:translateX(-50%);bottom:calc(8px + env(safe-area-inset-bottom))}
+  .chat summary{min-height:48px;padding:9px 20px;box-shadow:none}
+  .chat div{right:auto;left:50%;transform:translateX(-50%);bottom:66px}
+}
 @media(prefers-reduced-motion:reduce){*,*::before{transition:none!important;scroll-behavior:auto!important}}
