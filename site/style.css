@@ -35,11 +35,11 @@ h1{color:#fff;font-size:clamp(2.5rem,6.2vw,4.6rem);font-weight:900;letter-spacin
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,9vw,118px)}
 .ctl{position:absolute;right:max(20px,calc(50% - 600px));bottom:clamp(76px,10vw,128px);display:flex;align-items:center;gap:6px}
-.tag{order:-1;display:flex;align-items:center;gap:9px;margin-right:10px;padding:9px 20px 9px 13px;border-radius:99px;background:var(--sun);color:var(--night);box-shadow:0 6px 20px #0c203666;transform-origin:right center}
-.tag{text-decoration:none}.tag:hover{background:#ffd93d}.tag b{font:900 1.75rem/1.1 Raleway,Arial,sans-serif;letter-spacing:-.015em;white-space:nowrap}.tag svg{width:28px;height:28px;flex:none}
-.tag.pop{animation:pop .5s cubic-bezier(.2,1.5,.4,1)}
-@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.8)}}
-.ctl button{width:44px;height:44px;border:0;border-radius:50%;background:rgba(12,32,54,.62);color:#fff;cursor:pointer;display:grid;place-items:center}
+.hero .tag{margin:0 8px 0 0;font:900 clamp(2.1rem,4vw,3.1rem)/1.05 Raleway,Arial,sans-serif;letter-spacing:-.02em;text-shadow:0 2px 18px #0c2036b3;white-space:nowrap}
+.tag b{font-weight:900}.ctl .tag svg{width:100%;height:12px;margin-top:5px;color:var(--sun)}
+.tag.pop{animation:pop .6s ease-out}
+@keyframes pop{from{opacity:0;transform:translateY(16px)}}
+.ctl button{align-self:flex-start;width:44px;height:44px;border:0;border-radius:50%;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
 .ctl button:hover{background:var(--navy)}.ctl svg{width:20px;height:20px}
 
 .trust{padding:14px 0 0}
@@ -107,20 +107,23 @@ footer small{flex-basis:100%;font-size:.95rem}
 
 @media(max-width:1020px){.trust ul{grid-template-columns:1fr 1fr;justify-content:stretch}.places{grid-template-columns:repeat(4,1fr);gap:26px 18px}.reviews ul{grid-template-columns:1fr 1fr}.services .wrap,.why .wrap,.enquire .wrap{grid-template-columns:1fr}nav{display:none}.top-call{margin-left:auto}}
 
+/* Larger screens: the floating WhatsApp button waits until the banner has scrolled away */
+@media(min-width:641px){.chat.wait{visibility:hidden}}
+
 /* Phones: most visitors see this version */
 @media(max-width:640px){
   html{scroll-padding-top:70px}
   section{padding-top:52px}
   header .wrap{min-height:60px}header img{width:68px}
-  .top-call{padding:8px 15px;font-size:.95rem}
+  .top-call{display:none}header .wrap{justify-content:center}
   .hero{min-height:min(560px,calc(100svh - 138px))}
-  .hero::before{background:linear-gradient(0deg,rgba(12,32,54,.93) 12%,rgba(12,32,54,.62) 48%,rgba(12,32,54,.04) 82%)}
+  .hero::before{background:linear-gradient(0deg,rgba(12,32,54,.93) 12%,rgba(12,32,54,.62) 48%,rgba(12,32,54,.12) 76%,rgba(12,32,54,.55))}
   .hero .wrap{padding:150px 0 74px}
   h1{font-size:clamp(2.35rem,11.4vw,2.9rem);max-width:none}
   .hero p{font-size:1.06rem;margin:12px 0 20px}
   .hero .cta{display:grid}.hero .wa{display:none}
-  .ctl{top:12px;bottom:auto;left:auto;right:12px}.ctl button{background:rgba(12,32,54,.5)}#prev,#next{display:none}
-  .tag{margin-right:4px;min-height:44px;padding:7px 16px 7px 10px}.tag b{font-size:1.4rem}.tag svg{width:23px;height:23px}
+  .ctl{top:16px;bottom:auto;left:20px;right:10px;justify-content:space-between}
+  .hero .tag{margin:0;font-size:2rem}.ctl .tag svg{height:9px;margin-top:3px}
   .trust ul{grid-template-columns:1fr;gap:15px}
   .places,.reviews ul{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;margin-inline:-20px;padding-inline:20px;scroll-padding-inline:20px}
   .places::-webkit-scrollbar,.reviews ul::-webkit-scrollbar{display:none}

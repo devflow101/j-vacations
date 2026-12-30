@@ -27,9 +27,6 @@ async function show(i) {
   current = target;
   slides[current].classList.add('on');
   place.textContent = slides[current].dataset.place;
-  const where = place.textContent;
-  tag.href = 'https://wa.me/917707812574?text=' + encodeURIComponent(`Hello Joy, I'd like to plan a holiday in ${where}. Can you help?`);
-  tag.setAttribute('aria-label', `Ask Joy about ${where} on WhatsApp`);
   tag.classList.remove('pop');
   void tag.offsetWidth;
   tag.classList.add('pop');
@@ -41,8 +38,6 @@ function run(on) {
   play.setAttribute('aria-label', on ? 'Pause photos' : 'Play photos');
   play.querySelector('path').setAttribute('d', on ? icons.pause : icons.play);
 }
-document.getElementById('prev').onclick = () => { run(false); show(wanted - 1); };
-document.getElementById('next').onclick = () => { run(false); show(wanted + 1); };
 play.onclick = () => run(!timer);
 addEventListener('load', () => load(1));
 run(!matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -62,5 +57,8 @@ viaWa.addEventListener('click', e => {
 
 // Close the WhatsApp menu when clicking elsewhere or pressing Escape
 const chat = document.querySelector('.chat');
+new IntersectionObserver(([hero]) => {
+  chat.classList.toggle('wait', hero.isIntersecting);
+}, { rootMargin: '-120px 0px 0px' }).observe(document.querySelector('.hero'));
 document.addEventListener('click', e => { if (!chat.contains(e.target)) chat.open = false; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') chat.open = false; });
