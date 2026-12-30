@@ -15,7 +15,12 @@ Plain web files, no build step and nothing to keep updated. Everything that goes
 Send one test enquiry, and check the phone number, opening hours and Google rating are still right.
 
 ## What is where
-- `index.html` all wording, links and destination artwork
+- `index.html` all wording, links and destinations
 - `style.css` colours and layout
 - `site.js` banner photos and WhatsApp form
 - `enquiry.php` emails the form to Joy
+
+## Photos
+Singapore, Thailand, Kenya, Australia and India are from Unsplash (free for business use, no credit required).
+unsplash.com/photos/ then: sJ7pYyJFyuA, jWKk-0ZBUyg, sefmRllMoDk, JmuyB_LibRo, fU_RObkfzSs.
+Bali, Dubai and Santorini came from the previous version of the site; their source is not recorded.

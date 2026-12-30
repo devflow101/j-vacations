@@ -5,21 +5,29 @@ const play = document.getElementById('play');
 const icons = { pause: 'M9 5v14M15 5v14', play: 'm8 5 11 7-11 7z' };
 let current = 0, timer = null;
 
+// Each photo loads just before it is needed, so the page opens quickly
+function load(i) {
+  const img = slides[(i + slides.length) % slides.length].querySelector('img');
+  if (img.dataset.src) { img.src = img.dataset.src; delete img.dataset.src; }
+}
 function show(i) {
+  load(i);
   slides[current].classList.remove('on');
   current = (i + slides.length) % slides.length;
   slides[current].classList.add('on');
   place.textContent = slides[current].dataset.place;
+  load(current + 1);
 }
 function run(on) {
   clearInterval(timer);
-  timer = on ? setInterval(() => show(current + 1), 6000) : null;
+  timer = on ? setInterval(() => show(current + 1), 5000) : null;
   play.setAttribute('aria-label', on ? 'Pause photos' : 'Play photos');
   play.querySelector('path').setAttribute('d', on ? icons.pause : icons.play);
 }
 document.getElementById('prev').onclick = () => { run(false); show(current - 1); };
 document.getElementById('next').onclick = () => { run(false); show(current + 1); };
 play.onclick = () => run(!timer);
+addEventListener('load', () => load(1));
 run(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 
 // Enquiry form: "Send on WhatsApp" turns the answers into a ready-written message
