@@ -9,7 +9,7 @@ Plain web files, no build step and nothing to keep updated. Everything that goes
 4. Send one test enquiry with each button. Check the Gmail inbox and spam folder.
 
 ## Licence
-No. 1767/MC-6/MA/JAL, valid to 1 December 2029. When it is renewed, search `1767` in `site/index.html` (it appears three times) and update the date.
+No. 1767/MC-6/MA/JAL, valid to 1 December 2029. When it is renewed, search `1767` in `site/index.html` (it appears three times).
 
 ## Every three months
 Send one test enquiry, and check the phone number, opening hours and Google rating are still right.
